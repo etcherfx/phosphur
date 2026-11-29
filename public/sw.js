@@ -1,7 +1,8 @@
 // Phosphur service worker: routes proxied requests to the Scramjet controller.
 importScripts("/vendor/controller/controller.sw.js");
 
-// Stopgap for scramjet-controller 0.0.14, until MercuryWorkshop/scramjet#211 is released.
+// PHOSPHUR-WORKAROUND(sw-revive): stopgap for scramjet-controller 0.0.14, until a release includes
+// MercuryWorkshop/scramjet commits 3766b9648 and ad6d50781.
 // Browsers stop an idle worker, and the fresh one doesn't know the shell's controller until
 // the shell registers again, ~100 ms after the worker starts. The request that woke the
 // worker would reach the server and 404, so hold proxied requests until it registers.
