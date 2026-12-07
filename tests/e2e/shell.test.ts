@@ -121,7 +121,7 @@ function activeFrame(page: Page) {
 describe("Phosphur shell", () => {
   test("renders a New Tab page", async () => {
     const page = await openApp();
-    await expect(tab(page, "New Tab").getAttribute("aria-selected")).resolves.toBe("true");
+    expect(await tab(page, "New Tab").getAttribute("aria-selected")).toBe("true");
     await page.getByRole("search").getByRole("searchbox").waitFor();
     await page.context().close();
   });
